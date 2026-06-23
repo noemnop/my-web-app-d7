@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ដេរីវេលំដាប់ទី២ - ថ្នាក់ទី១១</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer -->
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
+    <!-- MathJax for rendering Math formulas -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            startup: {
+                ready: () => {
+                    MathJax.startup.defaultReady();
+                    MathJax.startup.promise.then(() => {
+                        console.log('MathJax initial typesetting complete');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body { font-family: 'Battambang', sans-serif; font-size: 110%; background-color: #f8fafc; }
+        .title-font { font-family: 'Moul', cursive; }
+        .tab-content { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; }
+        
+        /* Highlight animation for back-to-lesson feature */
+        .highlight-concept { animation: pulse-highlight 2.5s ease-out; border-radius: 1.5rem; }
+        @keyframes pulse-highlight {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.8); background-color: #ccfbf1; }
+            40% { transform: scale(1.02); box-shadow: 0 0 0 20px rgba(20, 184, 166, 0); background-color: #99f6e4; }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); background-color: transparent; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen pb-10">
+
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-10 bg-white p-8 rounded-3xl shadow-sm border border-gray-200">
+            <h1 class="text-4xl md:text-5xl title-font text-teal-800 mb-5 leading-tight">គណិតវិទ្យា ថ្នាក់ទី១១</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-700">មេរៀន៖ ដេរីវេលំដាប់ទី២ (Second Derivative)</h2>
+            <p class="text-xl text-gray-500 mt-3">និមិត្តសញ្ញា $f''(x)$ ឬ $y''$ ឬ $\frac{d^2y}{dx^2}$</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-col lg:flex-row mb-8 justify-center gap-4">
+            <!-- Tab 1: Teal Theme (Lesson) -->
+            <button onclick="openTab('tab1', 'teal')" id="btn-tab1" class="tab-btn active-btn px-8 py-5 text-xl lg:text-2xl font-bold text-white bg-teal-600 rounded-2xl shadow-md transition-all hover:bg-teal-700 transform scale-105 border-b-4 border-teal-800">១. ខ្លឹមសារមេរៀន</button>
+            
+            <!-- Tab 2: Amber Theme (Quiz) -->
+            <button onclick="openTab('tab2', 'amber')" id="btn-tab2" class="tab-btn px-8 py-5 text-xl lg:text-2xl font-bold text-gray-600 bg-white border border-gray-300 rounded-2xl shadow-sm transition-all hover:bg-amber-50 hover:text-amber-600">២. លំហាត់អនុវត្តន៍ (៣០សំណួរ)</button>
+            
+            <!-- Tab 3: Indigo Theme (Slides) -->
+            <button onclick="openTab('tab3', 'indigo')" id="btn-tab3" class="tab-btn px-8 py-5 text-xl lg:text-2xl font-bold text-gray-600 bg-white border border-gray-300 rounded-2xl shadow-sm transition-all hover:bg-indigo-50 hover:text-indigo-600">៣. ស្លាយមេរៀន</button>
+        </div>
+
+        <!-- TAB 1: ខ្លឹមសារមេរៀន (Theme: Teal) -->
+        <div id="tab1" class="tab-content active bg-teal-50 p-8 md:p-10 rounded-3xl shadow-lg border-2 border-teal-200">
+            <h2 class="text-4xl font-bold text-teal-900 mb-8 border-b-4 border-teal-300 pb-4">ខ្លឹមសារមេរៀនសង្ខេប</h2>
+            <p class="text-2xl mb-8 text-gray-800 leading-relaxed">ដេរីវេលំដាប់ទី២ គឺជា <span class="font-bold text-teal-700 bg-teal-100 px-2 py-1 rounded">ដេរីវេនៃដេរីវេលំដាប់ទី១</span> ។ មានន័យថា បើគេឲ្យអនុគមន៍មួយមក យើងត្រូវធ្វើដេរីវេវាម្ដង (បានដេរីវេទី១) រួចយកចម្លើយដែលបាននោះ ទៅធ្វើដេរីវេម្ដងទៀត (ទើបបានដេរីវេទី២)។</p>
+
+            <!-- Concept 1: Polynomials -->
+            <div id="concept-poly" class="mb-12 bg-white p-8 rounded-3xl shadow-sm border-l-8 border-teal-500 transition-all duration-500">
+                <h3 class="text-3xl font-bold text-teal-800 mb-6">១. ដេរីវេលំដាប់ទី២ នៃអនុគមន៍ពហុធា</h3>
+                <p class="mb-6 text-2xl text-gray-700 leading-relaxed">អនុវត្តវិធានដេរីវេស្វ័យគុណនិងផលបូកផលដកជាធម្មតា គ្រាន់តែធ្វើពីរដងជាប់គ្នា។</p>
+                
+                <div class="bg-teal-100 p-6 rounded-2xl inline-block mb-8 border-2 border-teal-300">
+                    <p class="font-bold text-2xl text-teal-900 mb-2">គោលការណ៍៖</p>
+                    <p class="text-4xl font-bold text-red-600 mb-3">$y = f(x)$</p>
+                    <p class="text-4xl font-bold text-red-600 mb-3">$y' = f'(x)$ <span class="text-2xl text-gray-600 font-normal ml-2">(ដេរីវេទី១)</span></p>
+                    <p class="text-5xl font-bold text-red-600">$y'' = (f'(x))'$ <span class="text-2xl text-gray-600 font-normal ml-2">(ដេរីវេទី២)</span></p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-2xl border-2 border-gray-200 mb-8">
+                    <h4 class="font-bold text-gray-800 mb-4 text-2xl">📘 លំហាត់គំរូ៖</h4>
+                    <p class="text-2xl mb-4">គណនាដេរីវេលំដាប់ទី២ នៃ $y = x^4 - 3x^2 + 5x - 2$</p>
+                    <ul class="space-y-4 text-gray-800 text-2xl ml-6 list-none border-l-4 border-teal-300 pl-4">
+                        <li>រកដេរីវេទី១៖ $y' = 4x^3 - 6x + 5$</li>
+                        <li>រកដេរីវេទី២ (យក $y'$ មកធ្វើដេរីវេបន្ត)៖</li>
+                        <li class="font-bold text-teal-700 mt-4 text-3xl">$\Rightarrow y'' = 12x^2 - 6$</li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Practice 1 -->
+                <div class="bg-yellow-50 p-8 rounded-3xl border-2 border-yellow-400 shadow-inner">
+                    <h4 class="font-bold text-yellow-900 mb-6 text-2xl">✏️ លំហាត់អនុវត្តដូរលេខ (ពហុធា)៖</h4>
+                    <div class="flex items-center flex-wrap gap-4 text-2xl mb-6 bg-white p-4 inline-flex rounded-2xl border border-gray-300 shadow-sm">
+                        <span class="text-3xl font-bold">បើ $f(x) =$ </span>
+                        <input type="number" id="poly-a" value="2" class="w-20 px-2 py-1 border-2 border-teal-400 rounded-xl text-center font-bold text-teal-800">
+                        <span class="text-3xl font-bold">$x^3 \quad -$ </span>
+                        <input type="number" id="poly-b" value="5" class="w-20 px-2 py-1 border-2 border-teal-400 rounded-xl text-center font-bold text-teal-800">
+                        <span class="text-3xl font-bold">$x^2 \quad +$ </span>
+                        <input type="number" id="poly-c" value="4" class="w-20 px-2 py-1 border-2 border-teal-400 rounded-xl text-center font-bold text-teal-800">
+                        <span class="text-3xl font-bold">$x$</span>
+                    </div>
+                    <br>
+                    <button onclick="solvePoly()" class="bg-teal-600 text-white px-8 py-4 rounded-xl text-2xl font-bold hover:bg-teal-700 shadow-md transition-transform active:scale-95">បង្ហាញដំណោះស្រាយ</button>
+                    
+                    <div id="sol-poly" class="hidden mt-8 p-6 bg-white rounded-2xl border-2 border-teal-200 shadow-sm">
+                        <!-- Solution injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concept 2: Trigonometric & Others -->
+            <div id="concept-trig" class="mb-12 bg-white p-8 rounded-3xl shadow-sm border-l-8 border-blue-500 transition-all duration-500">
+                <h3 class="text-3xl font-bold text-blue-800 mb-6">២. ដេរីវេលំដាប់ទី២ នៃអនុគមន៍ត្រីកោណមាត្រ</h3>
+                <p class="mb-6 text-2xl text-gray-700 leading-relaxed">អនុវត្តរូបមន្តដេរីវេត្រីកោណមាត្រធម្មតា ប៉ុន្តែត្រូវប្រយ័ត្នសញ្ញា (-) នៅពេលដេរីវេ $\cos$។</p>
+                
+                <div class="bg-blue-50 p-6 rounded-2xl inline-block mb-8 border-2 border-blue-300">
+                    <p class="font-bold text-2xl text-blue-900 mb-2">រំលឹករូបមន្ត៖</p>
+                    <p class="text-3xl font-bold text-red-600 mb-3">$(\sin u)' = u' \cdot \cos u$</p>
+                    <p class="text-3xl font-bold text-red-600">$(\cos u)' = -u' \cdot \sin u$</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-2xl border-2 border-gray-200 mb-8">
+                    <h4 class="font-bold text-gray-800 mb-4 text-2xl">📘 លំហាត់គំរូ៖</h4>
+                    <p class="text-2xl mb-4">គណនាដេរីវេទី២ នៃ $y = \sin(3x)$</p>
+                    <ul class="space-y-4 text-gray-800 text-2xl ml-6 list-none border-l-4 border-blue-300 pl-4">
+                        <li>ដេរីវេទី១៖ $y' = 3\cos(3x)$</li>
+                        <li>ដេរីវេទី២៖ $y'' = 3 \cdot (-3\sin(3x))$</li>
+                        <li class="font-bold text-blue-700 mt-4 text-3xl">$\Rightarrow y'' = -9\sin(3x)$</li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Practice 2 -->
+                <div class="bg-yellow-50 p-8 rounded-3xl border-2 border-yellow-400 shadow-inner">
+                    <h4 class="font-bold text-yellow-900 mb-6 text-2xl">✏️ លំហាត់អនុវត្តដូរលេខ (ត្រីកោណមាត្រ)៖</h4>
+                    <div class="flex items-center gap-4 text-2xl mb-6 bg-white p-4 inline-flex rounded-2xl border border-gray-300 shadow-sm">
+                        <span class="text-3xl font-bold">បើ $g(x) = $</span>
+                        <input type="number" id="trig-a" value="2" class="w-20 px-2 py-1 border-2 border-blue-400 rounded-xl text-center font-bold text-blue-800 text-3xl">
+                        <select id="trig-func" class="px-3 py-2 border-2 border-blue-400 rounded-lg font-bold bg-white text-blue-800 outline-none cursor-pointer text-2xl">
+                            <option value="sin">sin(</option>
+                            <option value="cos">cos(</option>
+                        </select>
+                        <input type="number" id="trig-b" value="4" class="w-20 px-2 py-1 border-2 border-blue-400 rounded-xl text-center font-bold text-blue-800 text-3xl">
+                        <span class="text-3xl font-bold">$x )$</span>
+                    </div>
+                    <br>
+                    <button onclick="solveTrig()" class="bg-blue-600 text-white px-8 py-4 rounded-xl text-2xl font-bold hover:bg-blue-700 shadow-md transition-transform active:scale-95">បង្ហាញដំណោះស្រាយ</button>
+                    
+                    <div id="sol-trig" class="hidden mt-8 p-6 bg-white rounded-2xl border-2 border-blue-200 shadow-sm">
+                        <!-- Solution injected via JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Concept 3: Exponential -->
+            <div id="concept-exp" class="mb-12 bg-white p-8 rounded-3xl shadow-sm border-l-8 border-purple-500 transition-all duration-500">
+                <h3 class="text-3xl font-bold text-purple-800 mb-6">៣. ដេរីវេលំដាប់ទី២ នៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល ($e^u$)</h3>
+                <p class="mb-6 text-2xl text-gray-700 leading-relaxed">ប្រសិនបើ $u$ គ្រាន់តែជា $ax$ នោះដេរីវេទី១ គុណ $a$ មួយដង ឯដេរីវេទី២ គុណ $a$ ម្ដងទៀត (គឺគុណ $a^2$)។ ប៉ុន្តែបើ $u$ ជាកន្សោមផ្សេង យើងប្រហែលជាត្រូវប្រើវិធានផលគុណ $(uv)'$ សម្រាប់ដេរីវេទី២។</p>
+                
+                <div class="bg-gray-50 p-6 rounded-2xl border-2 border-gray-200 mb-8">
+                    <h4 class="font-bold text-gray-800 mb-4 text-2xl">📘 លំហាត់គំរូ៖</h4>
+                    <p class="text-2xl mb-4">គណនាដេរីវេទី២ នៃ $y = 5e^{2x}$</p>
+                    <ul class="space-y-4 text-gray-800 text-2xl ml-6 list-none border-l-4 border-purple-300 pl-4">
+                        <li>ដេរីវេទី១៖ $y' = 5 \cdot (2)e^{2x} = 10e^{2x}$</li>
+                        <li>ដេរីវេទី២៖ $y'' = 10 \cdot (2)e^{2x}$</li>
+                        <li class="font-bold text-purple-700 mt-4 text-3xl">$\Rightarrow y'' = 20e^{2x}$</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: លំហាត់អនុវត្តន៍ (Theme: Amber) -->
+        <div id="tab2" class="tab-content bg-amber-50 p-8 md:p-10 rounded-3xl shadow-lg border-2 border-amber-200">
+            
+            <div class="sticky top-0 bg-amber-50 z-10 flex flex-col md:flex-row justify-between items-center mb-8 border-b-4 border-amber-200 pb-6 pt-4">
+                <div>
+                    <h3 class="text-4xl font-bold text-amber-900 title-font mb-2">តេស្តសមត្ថភាព (៣០ សំណួរ)</h3>
+                    <p class="text-amber-700 text-xl font-bold">រើសចម្លើយត្រូវ។ បើខុស នឹងលោតទៅរំលឹកមេរៀន!</p>
+                </div>
+                <div class="bg-white text-amber-800 px-8 py-4 rounded-2xl font-bold text-3xl shadow-md border-2 border-amber-300 mt-6 md:mt-0 flex items-center gap-3">
+                    <span>ពិន្ទុ:</span> <span id="quiz-score" class="text-red-600 text-5xl">0</span> <span>/ 30</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-amber-200 rounded-full h-5 mb-10 overflow-hidden shadow-inner border border-amber-300">
+                <div id="quiz-progress" class="bg-amber-500 h-full transition-all duration-500 rounded-full relative" style="width: 0%"></div>
+            </div>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- Quiz questions generated by JS -->
+            </div>
+            
+            <div class="mt-16 text-center hidden bg-white p-12 rounded-3xl border-4 border-amber-400 shadow-2xl" id="quiz-completion">
+                <div class="text-8xl mb-8">🎉</div>
+                <h3 class="text-5xl font-bold text-amber-800 mb-6 title-font leading-tight">អបអរសាទរ!<br>អ្នកបានបញ្ចប់តេស្ត។</h3>
+                <p class="text-3xl font-bold text-gray-700 mb-10">ពិន្ទុសរុបរបស់អ្នកគឺ៖ <span id="final-score" class="text-7xl text-amber-600 block mt-6"></span></p>
+                <button onclick="resetQuiz()" class="bg-amber-500 text-white px-10 py-5 rounded-2xl font-bold text-2xl hover:bg-amber-600 shadow-xl transition-transform transform hover:scale-105">ធ្វើលំហាត់ម្តងទៀត 🔄</button>
+            </div>
+        </div>
+
+        <!-- TAB 3: ស្លាយមេរៀន (Theme: Indigo) -->
+        <div id="tab3" class="tab-content bg-indigo-900 rounded-3xl shadow-2xl overflow-hidden relative" style="min-height: 700px;">
+            <div id="slide-container" class="relative w-full h-full flex items-center justify-center p-10 min-h-[600px]">
+                
+                <!-- Slide 1 -->
+                <div class="slide absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-indigo-800 via-blue-800 to-purple-900 text-white p-10 text-center" id="slide-1">
+                    <div class="border-4 border-indigo-300 p-16 rounded-3xl bg-black/30 backdrop-blur-md shadow-2xl w-full max-w-4xl">
+                        <h1 class="text-6xl title-font mb-8 text-yellow-300 drop-shadow-lg">មេរៀនទី១១</h1>
+                        <h2 class="text-6xl font-bold mb-8 text-white leading-tight drop-shadow-md">ដេរីវេលំដាប់ទី២<br>Second Derivative</h2>
+                        <p class="text-3xl text-indigo-200 bg-black/50 inline-block px-8 py-3 rounded-full mt-6 border border-indigo-400">ធ្វើដេរីវេ ២ដង</p>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="slide absolute inset-0 flex flex-col items-center justify-center bg-indigo-50 text-indigo-900 p-12 text-center hidden" id="slide-2">
+                    <h2 class="text-6xl font-bold mb-12 border-b-8 border-indigo-500 pb-4 inline-block text-indigo-900">១. គំនិតសំខាន់</h2>
+                    <p class="text-4xl text-gray-700 mb-10">ដេរីវេទី២ គឺយកចម្លើយដេរីវេទី១ មកធ្វើដេរីវេម្ដងទៀត។</p>
+                    <div class="bg-white border-8 border-red-500 p-12 rounded-3xl shadow-2xl mb-12">
+                        <p class="text-7xl font-bold text-red-600">$f''(x) = (f'(x))'$</p>
+                    </div>
+                    <div class="text-3xl bg-white p-8 rounded-2xl shadow-md border-2 border-indigo-200 text-left max-w-4xl mx-auto">
+                        <p class="font-bold text-indigo-700 mb-4 text-4xl">ឧទាហរណ៍៖ $y = x^3$</p>
+                        <p class="mt-4 font-bold text-gray-800 text-4xl">ទី១: $y' = 3x^2$ &nbsp; $\Rightarrow$ &nbsp; ទី២: $y'' = 6x$</p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide absolute inset-0 flex flex-col items-center justify-center bg-teal-50 text-teal-900 p-12 text-center hidden" id="slide-3">
+                    <h2 class="text-6xl font-bold mb-12 border-b-8 border-teal-500 pb-4 inline-block text-teal-900">២. អនុគមន៍ ត្រីកោណមាត្រ</h2>
+                    <p class="text-4xl text-gray-700 mb-10">ប្រយ័ត្នពេលប្ដូររវាង $\sin$ និង $\cos$</p>
+                    <div class="bg-white border-8 border-teal-500 p-10 rounded-3xl shadow-2xl mb-8 w-full max-w-4xl text-left">
+                        <p class="text-4xl font-bold text-gray-800 mb-6">បើ $y = \sin x$</p>
+                        <p class="text-4xl font-bold text-blue-600 mb-6">$\Rightarrow y' = \cos x$</p>
+                        <p class="text-5xl font-bold text-red-600">$\Rightarrow y'' = -\sin x$ <span class="text-2xl text-gray-500 ml-4">(មានសញ្ញាដក)</span></p>
+                    </div>
+                </div>
+
+                 <!-- Slide 4 -->
+                 <div class="slide absolute inset-0 flex flex-col items-center justify-center bg-purple-50 text-purple-900 p-12 text-center hidden" id="slide-4">
+                    <h2 class="text-6xl font-bold mb-12 border-b-8 border-purple-500 pb-4 inline-block text-purple-900">៣. អនុគមន៍ អ៊ិចស្ប៉ូណង់ស្យែល</h2>
+                    <p class="text-4xl text-gray-700 mb-10">សម្រាប់ទម្រង់ $e^{ax}$ កាន់តែងាយស្រួល</p>
+                    <div class="bg-white border-8 border-purple-500 p-10 rounded-3xl shadow-2xl mb-8 w-full max-w-4xl text-left">
+                        <p class="text-4xl font-bold text-gray-800 mb-6">បើ $y = e^{3x}$</p>
+                        <p class="text-4xl font-bold text-blue-600 mb-6">$\Rightarrow y' = 3e^{3x}$</p>
+                        <p class="text-5xl font-bold text-red-600">$\Rightarrow y'' = 9e^{3x}$ <span class="text-2xl text-gray-500 ml-4">(គុណ ៣ ពីរដង)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Controls -->
+            <div class="absolute bottom-8 left-0 right-0 flex justify-between items-center px-12">
+                <button onclick="prevSlide()" class="bg-white/20 hover:bg-white/30 text-white px-8 py-4 rounded-2xl font-bold text-2xl backdrop-blur-md transition-all border-2 border-white/30 shadow-lg">⬅ ថយក្រោយ</button>
+                <div class="bg-black/60 px-8 py-3 rounded-full border-2 border-white/20 shadow-lg">
+                    <span id="slide-counter" class="text-white font-bold text-3xl">1 / 4</span>
+                </div>
+                <button onclick="nextSlide()" class="bg-indigo-500 hover:bg-indigo-400 text-white px-8 py-4 rounded-2xl font-bold text-2xl shadow-xl transition-all border-2 border-indigo-400 transform hover:scale-105">បន្ទាប់ ➡</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. Tab & Style Logic ---
+        function openTab(tabId, themeColor) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-8 py-5 text-xl lg:text-2xl font-bold text-gray-600 bg-white border border-gray-300 rounded-2xl shadow-sm transition-all";
+                if(btn.id === 'btn-tab1') btn.classList.add('hover:bg-teal-50', 'hover:text-teal-600');
+                if(btn.id === 'btn-tab2') btn.classList.add('hover:bg-amber-50', 'hover:text-amber-600');
+                if(btn.id === 'btn-tab3') btn.classList.add('hover:bg-indigo-50', 'hover:text-indigo-600');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = `tab-btn px-8 py-5 text-xl lg:text-2xl font-bold text-white bg-${themeColor}-600 rounded-2xl shadow-md transition-all hover:bg-${themeColor}-700 transform scale-105 border-b-4 border-${themeColor}-800`;
+
+            // Re-render math if tab changes
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- 2. Interactive Solutions Logic ---
+        function solvePoly() {
+            const a = parseFloat(document.getElementById('poly-a').value) || 0;
+            const b = parseFloat(document.getElementById('poly-b').value) || 0;
+            const c = parseFloat(document.getElementById('poly-c').value) || 0;
+            
+            const solDiv = document.getElementById('sol-poly');
+            solDiv.classList.remove('hidden');
+
+            const f_x = `${a}x^3 - ${b}x^2 + ${c}x`;
+            const f_prime = `${a*3}x^2 - ${b*2}x + ${c}`;
+            const f_double_prime = `${a*3*2}x - ${b*2}`;
+
+            solDiv.innerHTML = `
+                <div class="text-gray-800 text-3xl space-y-6 leading-relaxed">
+                    <p class="font-bold border-b-2 border-gray-300 pb-3 mb-4 text-teal-900">ដំណោះស្រាយ៖ $f(x) = ${f_x}$</p>
+                    <p>១. រកដេរីវេទី១៖ $f'(x) = ${f_prime}$</p>
+                    <p>២. រកដេរីវេទី២ (ធ្វើដេរីវេម្ដងទៀត)៖</p>
+                    <div class="bg-teal-100 border-l-8 border-teal-500 p-8 rounded-2xl mt-6 flex items-center justify-center shadow-inner">
+                        <p class="font-bold text-teal-900 text-5xl">ចម្លើយ៖ $f''(x) = ${f_double_prime}$</p>
+                    </div>
+                </div>
+            `;
+            if (window.MathJax) MathJax.typesetPromise([solDiv]);
+        }
+
+        function solveTrig() {
+            const a = parseFloat(document.getElementById('trig-a').value) || 0;
+            const type = document.getElementById('trig-func').value;
+            const b = parseFloat(document.getElementById('trig-b').value) || 0;
+            
+            const solDiv = document.getElementById('sol-trig');
+            solDiv.classList.remove('hidden');
+
+            let func_name = type === 'sin' ? "\\sin" : "\\cos";
+            let g_x = `${a}${func_name}(${b}x)`;
+            
+            let g_prime_coef = a * b;
+            let g_prime_func = type === 'sin' ? "\\cos" : "-\\sin";
+            let g_prime = type === 'sin' ? `${g_prime_coef}\\cos(${b}x)` : `${-g_prime_coef}\\sin(${b}x)`;
+
+            let g_double_coef = type === 'sin' ? -(g_prime_coef * b) : -(g_prime_coef * b);
+            let g_double_func = type === 'sin' ? "\\sin" : "\\cos";
+            let g_double = `${g_double_coef}${func_name}(${b}x)`;
+
+            solDiv.innerHTML = `
+                <div class="text-gray-800 text-3xl space-y-6 leading-relaxed">
+                    <p class="font-bold border-b-2 border-gray-300 pb-3 mb-4 text-blue-900">ដំណោះស្រាយ៖ $g(x) = ${g_x}$</p>
+                    <p>១. រកដេរីវេទី១៖ $g'(x) = ${g_prime}$</p>
+                    <p>២. រកដេរីវេទី២ (ធ្វើដេរីវេម្ដងទៀត)៖</p>
+                    <div class="bg-blue-100 border-l-8 border-blue-500 p-8 rounded-2xl mt-6 flex items-center justify-center shadow-inner">
+                        <p class="font-bold text-blue-900 text-5xl">ចម្លើយ៖ $g''(x) = ${g_double}$</p>
+                    </div>
+                </div>
+            `;
+            if (window.MathJax) MathJax.typesetPromise([solDiv]);
+        }
+
+        // --- 3. Slides Logic ---
+        let currentSlide = 1;
+        const totalSlides = 4;
+
+        function updateSlideView() {
+            for(let i=1; i<=totalSlides; i++) {
+                document.getElementById(`slide-${i}`).classList.add('hidden');
+            }
+            document.getElementById(`slide-${currentSlide}`).classList.remove('hidden');
+            document.getElementById('slide-counter').innerText = `${currentSlide} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideView();
+            }
+        }
+
+        // --- 4. Quiz Logic (30 Questions) ---
+        // Q1-10: Polynomials (concept-poly)
+        // Q11-20: Trigonometric (concept-trig)
+        // Q21-30: Exponential & General (concept-exp)
+        
+        const quizQuestions = [
+            // Polynomials
+            { q: "គណនាដេរីវេទី២ នៃ $y = x^3$", options: ["$3x^2$", "$6x$", "$3x$", "$6$"], ans: 1, concept: "concept-poly" },
+            { q: "បើ $f(x) = x^4$ តើ $f''(x)$ ស្មើប៉ុន្មាន?", options: ["$4x^3$", "$12x^2$", "$12x^3$", "$24x$"], ans: 1, concept: "concept-poly" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = 5x^2$", options: ["$10x$", "$10$", "$5$", "$0$"], ans: 1, concept: "concept-poly" },
+            { q: "បើ $y = x^5 - x^2$ នោះ $y'' = ?$", options: ["$20x^3 - 2$", "$5x^4 - 2x$", "$20x^3 - 2x$", "$20x^4 - 2$"], ans: 0, concept: "concept-poly" },
+            { q: "គណនាដេរីវេទី២ នៃ $g(x) = 2x^3 + 4x$", options: ["$6x^2 + 4$", "$12x$", "$12x + 4$", "$6x$"], ans: 1, concept: "concept-poly" },
+            { q: "បើ $f(x) = x^6$ នោះ $f''(x) = ?$", options: ["$6x^5$", "$30x^4$", "$30x^5$", "$12x^4$"], ans: 1, concept: "concept-poly" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = 3x^4 - 2x^3$", options: ["$12x^3 - 6x^2$", "$36x^2 - 12x$", "$36x^2 - 6x$", "$12x^2 - 12x$"], ans: 1, concept: "concept-poly" },
+            { q: "បើ $h(x) = 7x - 10$ តើ $h''(x) = ?$", options: ["$7$", "$0$", "$-10$", "$x$"], ans: 1, concept: "concept-poly" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = -x^3 + x^2$", options: ["$-3x^2 + 2x$", "$-6x + 2$", "$6x - 2$", "$-6x + 2x$"], ans: 1, concept: "concept-poly" },
+            { q: "បើ $f(x) = \\frac{1}{3}x^3$ នោះ $f''(x) = ?$", options: ["$x^2$", "$2x$", "$x$", "$\\frac{2}{3}x$"], ans: 1, concept: "concept-poly" },
+
+            // Trigonometric
+            { q: "គណនាដេរីវេទី២ នៃ $y = \\sin x$", options: ["$\\cos x$", "$-\\cos x$", "$-\\sin x$", "$\\sin x$"], ans: 2, concept: "concept-trig" },
+            { q: "បើ $f(x) = \\cos x$ តើ $f''(x)$ ស្មើប៉ុន្មាន?", options: ["$-\\sin x$", "$-\\cos x$", "$\\sin x$", "$\\cos x$"], ans: 1, concept: "concept-trig" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = \\sin(2x)$", options: ["$2\\cos(2x)$", "$-4\\sin(2x)$", "$-2\\sin(2x)$", "$4\\cos(2x)$"], ans: 1, concept: "concept-trig" },
+            { q: "បើ $y = \\cos(3x)$ នោះ $y'' = ?$", options: ["$-3\\sin(3x)$", "$9\\cos(3x)$", "$-9\\cos(3x)$", "$-9\\sin(3x)$"], ans: 2, concept: "concept-trig" },
+            { q: "គណនាដេរីវេទី២ នៃ $g(x) = 2\\sin(5x)$", options: ["$10\\cos(5x)$", "$-50\\sin(5x)$", "$-25\\sin(5x)$", "$-10\\sin(5x)$"], ans: 1, concept: "concept-trig" },
+            { q: "បើ $h(x) = 4\\cos(x)$ តើ $h''(x) = ?$", options: ["$-4\\sin x$", "$-4\\cos x$", "$4\\cos x$", "$4\\sin x$"], ans: 1, concept: "concept-trig" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = \\sin(x) + \\cos(x)$", options: ["$-\\sin(x) - \\cos(x)$", "$\\cos(x) - \\sin(x)$", "$-\\sin(x) + \\cos(x)$", "$\\sin(x) + \\cos(x)$"], ans: 0, concept: "concept-trig" },
+            { q: "បើ $y = -\\sin(4x)$ នោះ $y'' = ?$", options: ["$-4\\cos(4x)$", "$16\\sin(4x)$", "$-16\\sin(4x)$", "$16\\cos(4x)$"], ans: 1, concept: "concept-trig" },
+            { q: "គណនាដេរីវេទី២ នៃ $f(x) = \\cos(-2x)$", options: ["$-4\\cos(-2x)$", "$4\\cos(-2x)$", "$4\\sin(-2x)$", "$-4\\sin(-2x)$"], ans: 0, concept: "concept-trig" },
+            { q: "បើ $y = 3\\sin(10x)$ នោះ $y'' = ?$", options: ["$30\\cos(10x)$", "$-300\\sin(10x)$", "$-30\\sin(10x)$", "$-300\\cos(10x)$"], ans: 1, concept: "concept-trig" },
+
+            // Exponential & Others
+            { q: "គណនាដេរីវេទី២ នៃ $y = e^x$", options: ["$x e^{x-1}$", "$e^x$", "$e^{2x}$", "$0$"], ans: 1, concept: "concept-exp" },
+            { q: "បើ $f(x) = e^{2x}$ តើ $f''(x)$ ស្មើប៉ុន្មាន?", options: ["$2e^{2x}$", "$4e^{2x}$", "$4xe^{2x}$", "$e^{2x}$"], ans: 1, concept: "concept-exp" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = e^{-x}$", options: ["$-e^{-x}$", "$e^{-x}$", "$-xe^{-x}$", "$e^x$"], ans: 1, concept: "concept-exp" },
+            { q: "បើ $y = 5e^{3x}$ នោះ $y'' = ?$", options: ["$15e^{3x}$", "$45e^{3x}$", "$15xe^{3x}$", "$9e^{3x}$"], ans: 1, concept: "concept-exp" },
+            { q: "គណនាដេរីវេទី២ នៃ $g(x) = \\frac{1}{x} = x^{-1}$", options: ["$-\\frac{1}{x^2}$", "$\\frac{2}{x^3}$", "$-\\frac{2}{x^3}$", "$\\frac{1}{x^3}$"], ans: 1, concept: "concept-exp" },
+            { q: "បើ $h(x) = \\ln x$ តើ $h''(x) = ?$ (hint: $h' = x^{-1}$)", options: ["$\\frac{1}{x}$", "$-\\frac{1}{x^2}$", "$\\frac{1}{x^2}$", "$-\\frac{2}{x^3}$"], ans: 1, concept: "concept-exp" },
+            { q: "គណនាដេរីវេទី២ នៃ $y = e^{5x} + x^2$", options: ["$25e^{5x} + 2$", "$5e^{5x} + 2x$", "$25e^{5x} + 2x$", "$5e^{5x} + 2$"], ans: 0, concept: "concept-exp" },
+            { q: "បើ $y = e^{-2x}$ នោះ $y'' = ?$", options: ["$-2e^{-2x}$", "$4e^{-2x}$", "$-4e^{-2x}$", "$2e^{-2x}$"], ans: 1, concept: "concept-exp" },
+            { q: "គណនាដេរីវេទី២ នៃ $f(x) = \\sqrt{x} = x^{1/2}$", options: ["$\\frac{1}{2\\sqrt{x}}$", "$-\\frac{1}{4x\\sqrt{x}}$", "$\\frac{1}{4x\\sqrt{x}}$", "$-\\frac{1}{2\\sqrt{x}}$"], ans: 1, concept: "concept-exp" },
+            { q: "បើ $y = 10e^x - x^3$ នោះ $y'' = ?$", options: ["$10e^x - 3x^2$", "$10e^x - 6x$", "$10e^x - 6$", "$e^x - 6x$"], ans: 1, concept: "concept-exp" }
+        ];
+
+        let score = 0;
+        let answeredQuestions = new Set();
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "bg-white p-8 rounded-3xl shadow-sm border-2 border-amber-100 hover:shadow-lg transition-shadow";
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <button id="btn-q${index}-o${optIndex}" 
+                            onclick="submitAnswer(${index}, ${optIndex}, ${q.ans}, '${q.concept}')" 
+                            class="w-full text-left p-5 my-3 border-2 border-gray-200 rounded-2xl hover:border-amber-400 hover:bg-amber-50 transition-all bg-gray-50 text-2xl font-medium">
+                            <span class="font-bold text-amber-600 mr-4 bg-white px-4 py-2 rounded-xl border border-amber-200 shadow-sm">${String.fromCharCode(65 + optIndex)}</span> 
+                            <span class="inline-block align-middle">${opt}</span>
+                        </button>
+                    `;
+                });
+
+                qDiv.innerHTML = `
+                    <div class="font-bold text-3xl mb-8 text-gray-800 flex items-start leading-snug">
+                        <span class="bg-amber-500 text-white px-5 py-2 rounded-xl mr-5 mt-1 whitespace-nowrap shadow-md">សំណួរ ${index + 1}</span> 
+                        <span class="mt-1">${q.q}</span>
+                    </div>
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                        ${optionsHtml}
+                    </div>
+                    <div id="feedback-${index}" class="mt-8 hidden p-6 rounded-2xl flex flex-col lg:flex-row justify-between items-center gap-6 border-4">
+                    </div>
+                `;
+                container.appendChild(qDiv);
+            });
+            if(window.MathJax) MathJax.typesetPromise();
+        }
+
+        function submitAnswer(qIndex, selectedOpt, correctOpt, conceptId) {
+            if (answeredQuestions.has(qIndex)) return; 
+            
+            answeredQuestions.add(qIndex);
+            const feedbackDiv = document.getElementById(`feedback-${qIndex}`);
+            const selectedBtn = document.getElementById(`btn-q${qIndex}-o${selectedOpt}`);
+            const correctBtn = document.getElementById(`btn-q${qIndex}-o${correctOpt}`);
+
+            feedbackDiv.classList.remove('hidden');
+
+            if (selectedOpt === correctOpt) {
+                score++;
+                document.getElementById('quiz-score').innerText = score;
+                selectedBtn.classList.remove('bg-gray-50', 'border-gray-200');
+                selectedBtn.classList.add('bg-green-50', 'border-green-500', 'text-green-900', 'shadow-inner');
+                
+                feedbackDiv.classList.add('bg-green-100', 'border-green-400', 'text-green-900');
+                feedbackDiv.innerHTML = `<span class="font-bold text-2xl flex items-center gap-3">✅ ចម្លើយត្រឹមត្រូវ! ធ្វើបានល្អណាស់។</span>`;
+            } else {
+                selectedBtn.classList.remove('bg-gray-50', 'border-gray-200');
+                selectedBtn.classList.add('bg-red-50', 'border-red-400', 'opacity-70');
+                
+                correctBtn.classList.remove('bg-gray-50', 'border-gray-200');
+                correctBtn.classList.add('bg-green-100', 'border-green-500', 'ring-4', 'ring-green-300');
+                
+                feedbackDiv.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                feedbackDiv.innerHTML = `
+                    <span class="font-bold text-2xl flex items-center gap-3">❌ មិនទាន់ត្រឹមត្រូវទេ! (ត្រូវធ្វើដេរីវេ ២ដងណា)</span>
+                    <button onclick="goToConcept('${conceptId}')" class="bg-red-600 text-white px-8 py-4 rounded-xl hover:bg-red-700 font-bold shadow-xl transition-transform hover:-translate-y-1 flex items-center gap-3 text-xl">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        ត្រឡប់ទៅមើលមេរៀននេះឡើងវិញ
+                    </button>
+                `;
+            }
+
+            // Disable all buttons for this question
+            quizQuestions[qIndex].options.forEach((_, idx) => {
+                const btn = document.getElementById(`btn-q${qIndex}-o${idx}`);
+                btn.disabled = true;
+                btn.style.cursor = "default";
+                if(idx !== selectedOpt && idx !== correctOpt) btn.classList.add('opacity-40');
+            });
+
+            // Update progress bar
+            document.getElementById('quiz-progress').style.width = `${(answeredQuestions.size / 30) * 100}%`;
+
+            if (answeredQuestions.size === 30) {
+                document.getElementById('quiz-completion').classList.remove('hidden');
+                document.getElementById('final-score').innerText = score;
+                setTimeout(() => {
+                    document.getElementById('quiz-completion').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 500);
+            }
+        }
+
+        function goToConcept(conceptId) {
+            // Switch to Tab 1 (Teal theme)
+            openTab('tab1', 'teal');
+            
+            setTimeout(() => {
+                const element = document.getElementById(conceptId);
+                const y = element.getBoundingClientRect().top + window.scrollY - 40; 
+                window.scrollTo({top: y, behavior: 'smooth'});
+                
+                // Add highlight animation
+                element.classList.remove('highlight-concept'); 
+                void element.offsetWidth; // Trigger reflow
+                element.classList.add('highlight-concept');
+            }, 100); 
+        }
+
+        function resetQuiz() {
+            score = 0;
+            answeredQuestions.clear();
+            document.getElementById('quiz-score').innerText = score;
+            document.getElementById('quiz-progress').style.width = '0%';
+            document.getElementById('quiz-completion').classList.add('hidden');
+            renderQuiz();
+            document.getElementById('tab2').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        window.onload = () => {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
